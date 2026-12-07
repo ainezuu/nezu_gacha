@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四十八茶百鼠（しじゅうはっちゃひゃくねずみ）色見本ガチャ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --washi-bg: #f6f3eb;
+      --washi-card: #fcfaf4;
+      --sumi: #232220;
+      --ai-nezumi: #5c717a;
+      --gin-nezumi: #9fa3a6;
+      --kincha: #b88b32;
+      --beni: #a83f39;
+    }
+
+    body {
+      font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+      background-color: var(--washi-bg);
+      color: var(--sumi);
+      /* 和紙の繊維感と伝統文様（青海波風の微細な背景） */
+      background-image:
+        radial-gradient(rgba(92, 113, 122, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(184, 139, 50, 0.04) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(235,229,215,0.4));
+      background-size: 28px 28px, 19px 19px, 100% 100%;
+      background-position: 0 0, 14px 14px, 0 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-mincho-title {
+      font-family: 'Zen Old Mincho', 'Noto Serif JP', serif;
+    }
+
+    /* 和風二重枠線 */
+    .edo-frame {
+      border: 2px solid #3c3a36;
+      box-shadow:
+        inset 0 0 0 3px #f6f3eb,
+        inset 0 0 0 4px #8c857b,
+        0 6px 20px rgba(35, 34, 32, 0.12);
+    }
+
+    /* 縦書き風ラベル */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+
+    /* レアリティ枠エフェクト */
+    .rarity-N {
+      border-color: #9fa3a6;
+    }
+    .rarity-R {
+      border-color: #4f7282;
+      box-shadow: 0 2px 10px rgba(79, 114, 130, 0.2);
+    }
+    .rarity-SR {
+      border-color: #b88b32;
+      box-shadow: 0 3px 14px rgba(184, 139, 50, 0.35);
+    }
+    .rarity-SSR {
+      border-color: #9e3d52;
+      box-shadow: 0 0 18px rgba(186, 65, 92, 0.45);
+      animation: pulseSSR 2.5s infinite ease-in-out;
+    }
+    .rarity-UR {
+      border: 2px solid transparent;
+      background-image: linear-gradient(var(--washi-card), var(--washi-card)),
+                        linear-gradient(135deg, #d4af37, #7aa8b8, #c46d86, #8cb382, #d4af37);
+      background-origin: border-box;
+      background-clip: content-box, border-box;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.65);
+      animation: shimmerUR 3s linear infinite;
+    }
+    /* 藍鼠専用・唯一無二の特別レアリティ */
+    .rarity-LR {
+      border: 3px solid transparent;
+      background-image: linear-gradient(var(--washi-card), var(--washi-card)),
+                        linear-gradient(135deg, #1b3644, #5c717a, #f5df98, #3d6373, #d4af37, #1b3644);
+      background-origin: border-box;
+      background-clip: content-box, border-box;
+      box-shadow: 0 0 28px rgba(92, 113, 122, 0.85), 0 0 12px rgba(245, 223, 152, 0.8);
+      animation: pulseLR 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLR {
+      0%, 100% { box-shadow: 0 0 20px rgba(92, 113, 122, 0.75), 0 0 10px rgba(212, 175, 55, 0.6); }
+      50% { box-shadow: 0 0 34px rgba(92, 113, 122, 1), 0 0 22px rgba(245, 223, 152, 0.95); }
+    }
+
+    @keyframes pulseSSR {
+      0%, 100% { box-shadow: 0 0 12px rgba(186, 65, 92, 0.35); }
+      50% { box-shadow: 0 0 24px rgba(212, 175, 55, 0.6); }
+    }
+
+    @keyframes shimmerUR {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    /* カード出現アニメーション */
+    @keyframes cardFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(700px) rotateY(75deg) scale(0.85) translateY(15px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(700px) rotateY(0deg) scale(1) translateY(0);
+      }
+    }
+
+    .card-appear {
+      animation: cardFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 藍甕（あいがめ）波紋アニメーション */
+    @keyframes rippleSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .dye-swirl {
+      animation: rippleSpin 10s linear infinite;
+    }
+
+    .dye-swirl-fast {
+      animation: rippleSpin 0.8s linear infinite;
+    }
+
+    /* 清流の川流れアニメーション（水洗いミニゲーム用） */
+    @keyframes riverFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 120px; }
+    }
+    .river-water {
+      background-color: #2f5b6c;
+      background-image:
+        radial-gradient(ellipse at 30% 20%, rgba(168, 218, 232, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 70%, rgba(255, 255, 255, 0.16) 0%, transparent 50%),
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 4px, transparent 4px, transparent 24px);
+      background-size: 100% 120px;
+      animation: riverFlow 1.6s linear infinite;
+    }
+
+    /* 水しぶきエフェクト */
+    @keyframes splashPop {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+    }
+    .water-splash {
+      position: absolute;
+      pointer-events: none;
+      animation: splashPop 0.45s ease-out forwards;
+    }
+
+    /* 和風ボタン */
+    .btn-edo {
+      transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-edo:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(35, 34, 32, 0.22);
+    }
+    .btn-edo:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-edo:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ebe6da;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8c857b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5c717a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 上部ヘッダー：タイトルと所持資源 -->
+  <header class="sticky top-0 z-30 bg-[#272624]/95 text-[#f6f3eb] backdrop-blur-md border-b-2 border-[#b88b32] shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- タイトルロゴ -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#6d828a] via-[#4a5c63] to-[#2e393d] border-2 border-[#d4af37] flex items-center justify-center shadow-inner shrink-0">
+          <span class="font-mincho-title font-black text-lg text-[#f6f3eb]">鼠</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-mincho-title text-lg sm:text-xl md:text-2xl font-black tracking-wider text-[#f6f3eb]">
+              四十八茶百鼠 <span class="text-[#e0be6b] text-base sm:text-lg">「〇〇ねず」色見本ガチャ</span>
+            </h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#c7c2b8]">江戸の粋・全二百五十種の「〇〇ねず」を染め上げ、色の輪を完成させよ</p>
+        </div>
+      </div>
+
+      <!-- ステータス・所持通貨・音響切替 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <!-- 称号ボタン（クリックで称号一覧＆進捗確認・装着） -->
+        <button onclick="openTitlesModal()" class="flex items-center gap-1.5 bg-[#383632] hover:bg-[#4a4742] px-3 py-1.5 rounded-lg border border-[#b88b32]/80 transition shadow-inner relative" title="称号一覧・達成進捗・着せ替え">
+          <span class="text-xs">🏅</span>
+          <span id="player-rank" class="font-bold text-[#e0be6b] max-w-[130px] sm:max-w-[180px] truncate">見習い染師</span>
+          <span id="title-unlocked-badge" class="text-[10px] bg-[#5c717a] text-white px-1.5 py-0.2 rounded-full font-bold">1/20</span>
+        </button>
+
+        <!-- 小判（ガチャ通貨） -->
+        <div class="flex items-center gap-1.5 bg-[#383632] px-3 py-1.5 rounded-lg border border-[#b88b32]/70 shadow-inner" title="ガチャを回すための小判">
+          <span class="inline-block w-4 h-4 rounded-full bg-gradient-to-tr from-[#b88b32] to-[#f2d479] text-[#232220] font-black text-[10px] flex items-center justify-center">両</span>
+          <span id="koban-count" class="font-bold text-[#f5df98] tabular-nums">1,000</span>
+          <span class="text-xs text-[#c7c2b8]">両</span>
+        </div>
+
+        <!-- 染料のかけら（天井・確定交換用） -->
+        <div class="flex items-center gap-1.5 bg-[#383632] px-3 py-1.5 rounded-lg border border-[#688794]/70 shadow-inner" title="重複時に得られる染料のかけら。未所持の色と交換可能！">
+          <span class="inline-block w-4 h-4 rounded-full bg-gradient-to-tr from-[#4b6e7d] to-[#98c1d1] text-white font-black text-[10px] flex items-center justify-center">染</span>
+          <span id="shard-count" class="font-bold text-[#a8d5e5] tabular-nums">0</span>
+          <span class="text-xs text-[#c7c2b8]">滴</span>
+        </div>
+
+        <!-- 音ON/OFF -->
+        <button id="sound-toggle" class="p-2 rounded-lg bg-[#383632] hover:bg-[#4a4742] border border-[#6e685f] text-[#f6f3eb] transition" title="効果音の切替">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 全体コンプリート進捗バー -->
+    <div class="bg-[#1d1c1a] px-3 sm:px-6 py-1.5 border-t border-[#383632]">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <span class="text-xs font-bold text-[#d6d0c4] whitespace-nowrap">
+          蒐集達成率: <span id="collected-num" class="text-[#e0be6b] text-sm">0</span> / 250種 (<span id="collected-pct">0.0</span>%)
+        </span>
+        <div class="flex-1 h-2.5 bg-[#33312e] rounded-full overflow-hidden border border-[#524e47]">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#5c717a] via-[#88a8b5] to-[#e0be6b] transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+        <span class="hidden sm:inline text-[11px] text-[#9e988e]">総染色回数: <span id="total-pulls" class="text-[#d6d0c4]">0</span>回</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビゲーションタブ（スマホ＆PC両対応） -->
+  <nav class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 bg-[#e8e2d5] p-1.5 rounded-xl border border-[#c9c0b1] shadow-sm">
+      <button onclick="switchTab('gacha')" id="tab-gacha" class="tab-btn py-2.5 px-2.5 rounded-lg font-bold text-xs sm:text-sm md:text-base transition flex items-center justify-center gap-1.5 bg-[#2c3539] text-[#f6f3eb] shadow">
+        <span>染物処（ガチャ）</span>
+      </button>
+      <button onclick="switchTab('zukan')" id="tab-zukan" class="tab-btn py-2.5 px-2.5 rounded-lg font-bold text-xs sm:text-sm md:text-base transition flex items-center justify-center gap-1.5 text-[#3c3a36] hover:bg-[#dcd4c4]">
+        <span>百鼠色見本帳</span>
+        <span id="tab-zukan-badge" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#5c717a] text-white">0/250</span>
+      </button>
+      <button onclick="switchTab('progress')" id="tab-progress" class="tab-btn py-2.5 px-2.5 rounded-lg font-bold text-xs sm:text-sm md:text-base transition flex items-center justify-center gap-1.5 text-[#3c3a36] hover:bg-[#dcd4c4]">
+        <span>称号・進捗</span>
+        <span id="tab-progress-badge" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#b88b32] text-white">1/20</span>
+      </button>
+      <button onclick="switchTab('exchange')" id="tab-exchange" class="tab-btn py-2.5 px-2.5 rounded-lg font-bold text-xs sm:text-sm md:text-base transition flex items-center justify-center gap-1.5 text-[#3c3a36] hover:bg-[#dcd4c4]">
+        <span>秘伝調合所（交換）</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ==================== 1. ガチャ画面 ==================== -->
+    <section id="view-gacha" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 左側：染物甕（あいがめ）＆ガチャ実行パネル -->
+        <div class="lg:col-span-5 bg-[#fcfaf4] edo-frame rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center relative">
+          <!-- 装飾角印 -->
+          <div class="absolute top-3 left-3 border border-[#a83f39] text-[#a83f39] text-[10px] font-bold px-1.5 py-0.5 rounded">
+            江戸染織
+          </div>
+          <div class="absolute top-3 right-3 text-[11px] text-[#6e685f]">
+            並50% / 上30% / 特15% / 極4.3% / 秘伝0.6% / 至高0.1%
+          </div>
+
+          <h2 class="font-mincho-title text-xl sm:text-2xl font-black mt-4 mb-1 text-[#232220]">
+            粋の藍甕・色染め
+          </h2>
+          <p class="text-xs sm:text-sm text-[#5e5a52] mb-4">
+            染め上げた「〇〇ねず」の色が、下の太い輪に一色ずつ映し出されます。
+          </p>
+
+          <!-- 獲得色で染まる太いドーナツリング -->
+          <div id="dye-vat-container" class="relative w-60 h-60 sm:w-64 sm:h-64 my-2 flex items-center justify-center">
+            <svg id="collected-color-ring" viewBox="0 0 260 260" class="w-full h-full -rotate-90 drop-shadow-md">
+              <!-- 未染色の下地ドーナツリング（極太） -->
+              <circle cx="130" cy="130" r="88" fill="none" stroke="#e4ddd0" stroke-width="64" />
+              <circle cx="130" cy="130" r="120" fill="none" stroke="#c9c0b1" stroke-width="1.5" />
+              <circle cx="130" cy="130" r="56" fill="none" stroke="#c9c0b1" stroke-width="1.5" />
+              <!-- 染め上げた「〇〇ねず」の色で一色ずつ塗り替わるドーナツ本体 -->
+              <g id="ring-segments-group"></g>
+            </svg>
+          </div>
+
+          <!-- ガチャボタン群 -->
+          <div class="w-full space-y-2.5 mt-4">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="pullGacha(1)" id="btn-pull-1" class="btn-edo bg-gradient-to-b from-[#5c717a] to-[#3f5057] text-white rounded-xl py-3 px-3 border border-[#2b373d] shadow">
+                <div class="font-bold text-sm sm:text-base">一反染め（1回）</div>
+                <div class="text-xs text-[#d6e4ea] mt-0.5">100 両</div>
+              </button>
+
+              <button onclick="pullGacha(10)" id="btn-pull-10" class="btn-edo bg-gradient-to-b from-[#b88b32] to-[#8f691e] text-white rounded-xl py-3 px-3 border border-[#694c12] shadow">
+                <div class="font-bold text-sm sm:text-base">十反まとめ染め</div>
+                <div class="text-xs text-[#fff1c9] mt-0.5">1,000 両（上以上1枠確定）</div>
+              </button>
+            </div>
+
+            <button onclick="pullGacha(50)" id="btn-pull-50" class="btn-edo w-full bg-gradient-to-r from-[#3a3632] via-[#524b44] to-[#3a3632] text-[#f5df98] rounded-xl py-2.5 px-4 border border-[#b88b32] shadow flex items-center justify-center gap-2">
+              <span class="font-bold text-sm">五十反・大染織（高速演出）</span>
+              <span class="text-xs bg-[#232220] px-2 py-0.5 rounded text-[#e0be6b]">5,000 両</span>
+            </button>
+          </div>
+
+          <!-- 小判稼ぎ（職人目利きクイズ仕事）エリア -->
+          <div class="w-full mt-5 pt-4 border-t border-dashed border-[#c4bba8] flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="text-left">
+              <div class="text-xs font-bold text-[#3c3a36]">職人の知恵比べで小判稼ぎ！</div>
+              <div class="text-[11px] text-[#6e685f]">全5問の4択クイズに4問以上正解でクリア（1,000両）</div>
+            </div>
+            <button onclick="openWashMinigame()" id="btn-work" class="btn-edo w-full sm:w-auto bg-gradient-to-b from-[#4f788a] to-[#365766] text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl border border-[#243d47] shadow flex items-center justify-center gap-1.5">
+              <span>📜 水洗い仕事（クイズ）</span>
+              <span class="text-[#ffe28a] font-black">挑戦</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側：染め上がり結果表示エリア -->
+        <div class="lg:col-span-7 bg-[#fcfaf4] edo-frame rounded-2xl p-4 sm:p-6 min-h-[420px] flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#dcd4c4]">
+            <div>
+              <h3 class="font-mincho-title text-lg sm:text-xl font-black text-[#232220]">染め上がり反物一覧</h3>
+              <p id="gacha-result-summary" class="text-xs text-[#6e685f]">左のボタンから反物を染め上げてください（カードクリックで詳細表示）</p>
+            </div>
+            <div id="gacha-bonus-info" class="text-xs font-bold text-[#5c717a]"></div>
+          </div>
+
+          <!-- 結果グリッド -->
+          <div id="gacha-results-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3 content-start">
+            <!-- 初期案内プレースホルダー -->
+            <div class="col-span-full py-16 flex flex-col items-center justify-center text-center text-[#857e72]">
+              <div class="w-16 h-16 rounded-full bg-[#efeae0] border border-[#cfc6b4] flex items-center justify-center text-2xl mb-3">
+                🎨
+              </div>
+              <p class="font-bold text-sm sm:text-base text-[#4f4b44]">まだ反物が染められていません</p>
+              <p class="text-xs mt-1 max-w-md">
+                「藍鼠（あいねず）」「利休鼠（りきゅうねず）」「銀鼠（ぎんねず）」「桜鼠（さくらねず）」など、江戸の職人が生み出した250通りの繊細な「〇〇ねず」を集めましょう。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 2. 百鼠色見本帳（図鑑） ==================== -->
+    <section id="view-zukan" class="hidden space-y-4">
+      <!-- フィルター＆検索バー -->
+      <div class="bg-[#fcfaf4] edo-frame rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-mincho-title text-lg sm:text-xl font-black text-[#232220]">
+            四十八茶百鼠・色見本図鑑（「〇〇ねず」一覧）
+          </h2>
+          <!-- 検索窓 -->
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="zukan-search" oninput="renderZukan()" placeholder="色名・読みで検索（例: 藍、りきゅうねず）"
+              class="w-full pl-3 pr-8 py-1.5 text-sm bg-white border border-[#b8af9e] rounded-lg focus:outline-none focus:border-[#5c717a]">
+            <button onclick="document.getElementById('zukan-search').value=''; renderZukan();" class="absolute right-2 top-1.5 text-xs text-[#857e72] hover:text-[#232220]">✕</button>
+          </div>
+        </div>
+
+        <!-- 絞り込みボタン群 -->
+        <div class="flex flex-wrap gap-2 text-xs">
+          <!-- 所持状態 -->
+          <select id="filter-owned" onchange="renderZukan()" class="bg-white border border-[#b8af9e] rounded-lg px-2.5 py-1.5 font-bold text-[#3c3a36]">
+            <option value="all">すべて表示 (250)</option>
+            <option value="owned">所持済みのみ</option>
+            <option value="unowned">未所持のみ</option>
+          </select>
+
+          <!-- レアリティ -->
+          <select id="filter-rarity" onchange="renderZukan()" class="bg-white border border-[#b8af9e] rounded-lg px-2.5 py-1.5 font-bold text-[#3c3a36]">
+            <option value="all">全レアリティ（レア順）</option>
+            <option value="LR">至高 (LR・藍鼠)</option>
+            <option value="UR">秘伝 (UR)</option>
+            <option value="SSR">極 (SSR)</option>
+            <option value="SR">特 (SR)</option>
+            <option value="R">上 (R)</option>
+            <option value="N">並 (N)</option>
+          </select>
+
+          <!-- 色系統 -->
+          <select id="filter-hue" onchange="renderZukan()" class="bg-white border border-[#b8af9e] rounded-lg px-2.5 py-1.5 font-bold text-[#3c3a36]">
+            <option value="all">全色系統</option>
+            <option value="無彩">無彩・銀墨系</option>
+            <option value="青">青・藍・浅葱系</option>
+            <option value="赤">赤・桜・紅梅系</option>
+            <option value="緑">緑・柳・利休系</option>
+            <option value="茶">茶・柿・朽葉系</option>
+            <option value="紫">紫・藤・葡萄系</option>
+          </select>
+
+          <div class="ml-auto flex items-center text-xs text-[#6e685f]">
+            表示件数: <span id="zukan-filtered-count" class="font-bold text-[#232220] mx-1">250</span> 件
+          </div>
+        </div>
+      </div>
+
+      <!-- 色見本カード一覧 -->
+      <div id="zukan-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-3">
+        <!-- JSで動的生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 称号・コンプリート進捗タブ ==================== -->
+    <section id="view-progress" class="hidden space-y-5">
+      <!-- 全体の進捗サマリー＆レアリティ・色系統別達成率 -->
+      <div class="bg-[#fcfaf4] edo-frame rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#dcd4c4]">
+          <div>
+            <h2 class="font-mincho-title text-lg sm:text-xl font-black text-[#232220]">
+              百鼠蒐集・進捗状況 ＆ 称号一覧
+            </h2>
+            <p class="text-xs text-[#5e5a52] mt-0.5">
+              レアリティ別・色系統別のコンプリート進捗や、各称号の解放条件・装着を管理できます。
+            </p>
+          </div>
+          <div class="bg-[#272624] text-[#f6f3eb] px-3.5 py-2 rounded-xl border border-[#b88b32] text-xs font-bold">
+            現在の称号: <span id="progress-equipped-title" class="text-[#e0be6b] font-black ml-1">見習い染師</span>
+          </div>
+        </div>
+
+        <!-- レアリティ別・色系統別 進捗バー（2カラム） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#f4efe4] rounded-xl p-4 border border-[#dfd7c8] space-y-2.5">
+            <h3 class="font-mincho-title font-black text-sm text-[#232220] border-b border-[#d4cbb8] pb-1.5">レアリティ別 コンプリート進捗</h3>
+            <div id="rarity-progress-bars" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="bg-[#f4efe4] rounded-xl p-4 border border-[#dfd7c8] space-y-2.5">
+            <h3 class="font-mincho-title font-black text-sm text-[#232220] border-b border-[#d4cbb8] pb-1.5">色系統別 コンプリート進捗</h3>
+            <div id="hue-progress-bars" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 称号一覧＆進捗カード -->
+      <div class="bg-[#fcfaf4] edo-frame rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#dcd4c4]">
+          <div class="flex items-center gap-2">
+            <h3 class="font-mincho-title text-lg font-black text-[#232220]">染師の称号・解放進捗</h3>
+            <span id="inline-title-count" class="text-xs bg-[#b88b32] text-[#1f1b13] px-2.5 py-0.5 rounded-full font-black">1 / 20 獲得</span>
+          </div>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="setTitleFilter('all')" id="pfilter-all" class="px-2.5 py-1 rounded-lg font-bold bg-[#2c3539] text-white">すべて</button>
+            <button onclick="setTitleFilter('unlocked')" id="pfilter-unlocked" class="px-2.5 py-1 rounded-lg font-bold bg-white text-[#3c3a36] border border-[#c9c0b1]">獲得済み</button>
+            <button onclick="setTitleFilter('locked')" id="pfilter-locked" class="px-2.5 py-1 rounded-lg font-bold bg-white text-[#3c3a36] border border-[#c9c0b1]">挑戦中</button>
+          </div>
+        </div>
+
+        <div id="inline-titles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 秘伝調合所（天井交換＆データ管理） ==================== -->
+    <section id="view-exchange" class="hidden space-y-6">
+      <div class="bg-[#fcfaf4] edo-frame rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#dcd4c4]">
+          <div>
+            <h2 class="font-mincho-title text-xl font-black text-[#232220]">秘伝調合所（未所持色の確定染め）</h2>
+            <p class="text-xs sm:text-sm text-[#5e5a52] mt-0.5">
+              重複時に手に入る「染料の滴（しずく）」を使って、まだ持っていない「〇〇ねず」を直接調合できます。
+            </p>
+          </div>
+          <div class="bg-[#383632] text-[#a8d5e5] px-4 py-2 rounded-xl font-bold text-sm border border-[#688794]">
+            所持染料: <span id="exchange-shard-display" class="text-lg text-white">0</span> 滴
+          </div>
+        </div>
+
+        <!-- 交換レート案内 -->
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 mb-5 text-center text-xs">
+          <div class="bg-[#f2ede2] p-2 rounded-lg border border-[#cfc6b4]">
+            <span class="font-bold text-[#5e5a52]">並 (N)</span><br><span class="text-[#2c5364] font-black">15 滴</span>
+          </div>
+          <div class="bg-[#f2ede2] p-2 rounded-lg border border-[#cfc6b4]">
+            <span class="font-bold text-[#3f6475]">上 (R)</span><br><span class="text-[#2c5364] font-black">35 滴</span>
+          </div>
+          <div class="bg-[#f2ede2] p-2 rounded-lg border border-[#cfc6b4]">
+            <span class="font-bold text-[#9e731e]">特 (SR)</span><br><span class="text-[#2c5364] font-black">80 滴</span>
+          </div>
+          <div class="bg-[#f2ede2] p-2 rounded-lg border border-[#cfc6b4]">
+            <span class="font-bold text-[#9e3d52]">極 (SSR)</span><br><span class="text-[#2c5364] font-black">200 滴</span>
+          </div>
+          <div class="bg-[#f2ede2] p-2 rounded-lg border border-[#cfc6b4]">
+            <span class="font-bold text-[#8a5a00]">秘伝 (UR)</span><br><span class="text-[#2c5364] font-black">500 滴</span>
+          </div>
+          <div class="bg-gradient-to-br from-[#2c3f47] to-[#4c646e] p-2 rounded-lg border border-[#d4af37] text-[#f6f3eb]">
+            <span class="font-bold text-[#f5df98]">至高 (LR)</span><br><span class="text-white font-black">1,000 滴</span>
+          </div>
+        </div>
+
+        <!-- 未所持一覧（交換リスト） -->
+        <div id="exchange-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-[520px] overflow-y-auto pr-1">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+
+      <!-- セーブデータ管理 -->
+      <div class="bg-[#fcfaf4] border border-[#cfc6b4] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6e685f]">
+        <div>
+          ※進行状況はブラウザに自動保存されます。
+        </div>
+        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-lg border border-[#a83f39] text-[#a83f39] hover:bg-[#a83f39] hover:text-white transition font-bold">
+          蒐集データを初期化する
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 色詳細モーダル（色見本札） ==================== -->
+  <div id="color-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeColorModal(event)">
+    <div class="bg-[#fcfaf4] edo-frame rounded-2xl max-w-md w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+      <!-- 上部：大きな色見本スウォッチ -->
+      <div id="modal-swatch" class="h-44 sm:h-52 w-full relative flex flex-col justify-between p-4 transition-colors duration-300">
+        <div class="flex justify-between items-start">
+          <span id="modal-id" class="px-2.5 py-1 rounded bg-black/40 text-white text-xs font-mono backdrop-blur-xs">No.001</span>
+          <span id="modal-rarity" class="px-3 py-1 rounded-full text-xs font-black bg-white/90 text-[#232220] shadow">並 (N)</span>
+        </div>
+
+        <!-- 白文字・黒文字での見え方比較サンプル -->
+        <div class="flex items-center justify-between text-xs font-bold px-2 py-1.5 rounded bg-black/20 backdrop-blur-xs">
+          <span class="text-white drop-shadow">白抜き文字の映え</span>
+          <span class="text-[#1a1a1a] bg-white/40 px-2 py-0.5 rounded">墨文字の映え</span>
+        </div>
+      </div>
+
+      <!-- 下部：解説とカラーコード情報 -->
+      <div class="p-5 space-y-4">
+        <div class="text-center border-b border-[#dcd4c4] pb-3">
+          <p id="modal-kana" class="text-sm sm:text-base text-[#5c717a] font-black tracking-widest mb-0.5">あいねず</p>
+          <h3 id="modal-name" class="font-mincho-title text-2xl sm:text-3xl font-black text-[#232220] tracking-wider">藍鼠</h3>
+          <div class="mt-1.5 flex items-center justify-center gap-2 text-xs text-[#6e685f]">
+            <span id="modal-hue-tag" class="px-2 py-0.5 bg-[#ebe5d8] rounded font-bold">青系</span>
+            <span>所持反数: <strong id="modal-count" class="text-[#232220]">1</strong> 反</span>
+          </div>
+        </div>
+
+        <!-- 江戸風解説文 -->
+        <p id="modal-desc" class="text-xs sm:text-sm leading-relaxed text-[#3c3a36] bg-[#f4efe4] p-3 rounded-xl border border-[#dfd7c8]">
+          解説文がここに入ります。
+        </p>
+
+        <!-- HEX & RGB コピー領域 -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="copyHexCode()" class="flex items-center justify-between bg-white hover:bg-[#f0ebe1] border border-[#bfb6a4] rounded-lg px-3 py-2 transition">
+            <span class="text-[#6e685f]">HEX:</span>
+            <span id="modal-hex" class="font-mono font-bold text-[#232220]">#5C717A</span>
+          </button>
+          <div class="flex items-center justify-between bg-white border border-[#bfb6a4] rounded-lg px-3 py-2">
+            <span class="text-[#6e685f]">RGB:</span>
+            <span id="modal-rgb" class="font-mono font-bold text-[#232220]">92, 113, 122</span>
+          </div>
+        </div>
+
+        <button onclick="closeColorModal()" class="w-full py-2.5 rounded-xl bg-[#2c3539] hover:bg-[#1e2528] text-white font-bold text-sm transition">
+          色見本札を閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 水洗い仕事（全43項目ランダム5問クイズ）モーダル ==================== -->
+  <div id="wash-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#fcfaf4] edo-frame rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col">
+      <!-- ヘッダー -->
+      <div class="bg-[#264653] text-[#f6f3eb] px-4 py-3 flex items-center justify-between border-b-2 border-[#b88b32]">
+        <div>
+          <h3 class="font-mincho-title text-lg font-black flex items-center gap-1.5">
+            <span>📜 水洗い仕事・親方目利きクイズ</span>
+          </h3>
+          <p class="text-[11px] text-[#bfe0ec]">全43項目からランダムに5問出題！4問以上正解で仕事達成！</p>
+        </div>
+        <button onclick="closeWashMinigame()" class="text-xs px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-bold">
+          閉じる
+        </button>
+      </div>
+
+      <!-- 進行状況＆正解数バー -->
+      <div class="bg-[#efe9dc] px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold border-b border-[#d4cbb8]">
+        <div class="flex items-center gap-3">
+          <span>問題: <strong id="quiz-progress" class="text-base text-[#264653] tabular-nums">1 / 5</strong> 問目</span>
+          <span>正解数: <strong id="quiz-correct-count" class="text-base text-[#a83f39] tabular-nums">0</strong> 問</span>
+        </div>
+        <div class="text-xs text-[#6e685f]">
+          合格条件: <strong class="text-[#996d18]">4問以上正解</strong>
+        </div>
+      </div>
+
+      <!-- クイズ本体領域 -->
+      <div class="relative w-full min-h-[340px] bg-[#f7f3e8] p-4 sm:p-5 flex flex-col justify-between">
+        <!-- スタート前画面 -->
+        <div id="wash-start-overlay" class="flex-1 flex flex-col items-center justify-center text-center py-4">
+          <div class="text-3xl mb-2">👘📜</div>
+          <h4 class="font-mincho-title text-xl font-black text-[#232220] mb-2">水洗い仕事・目利き試験の心得</h4>
+          <ul class="text-xs sm:text-sm text-left space-y-1.5 bg-white p-3.5 rounded-xl border border-[#d4cbb8] mb-5 max-w-sm text-[#3c3a36]">
+            <li>・全43問の中から<strong>ランダムに5問</strong>出題されます。</li>
+            <li>・<strong>5問中4問以上正解</strong>で仕事クリア（<strong>+1,000両</strong>獲得）！</li>
+            <li>・全問正解（5/5）なら特別褒美（<strong>+1,500両 & 染料15滴</strong>）！</li>
+            <li>・3問以下でも参加賃（<strong>+150両</strong>）が支給されます。</li>
+          </ul>
+          <button onclick="startWashGame()" class="btn-edo px-8 py-3 rounded-xl bg-gradient-to-b from-[#d4af37] to-[#9e7a19] text-[#1f1b13] font-black text-base shadow-lg border border-[#fff0b3]">
+            クイズ仕事を開始する（全5問）
+          </button>
+        </div>
+
+        <!-- 出題中画面 -->
+        <div id="quiz-play-area" class="hidden flex-1 flex flex-col justify-between space-y-4">
+          <div class="bg-white rounded-xl p-4 border-2 border-[#c9c0b1] shadow-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="quiz-category-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#5c717a] text-white">基本性格</span>
+              <span id="quiz-feedback-badge" class="text-xs font-black"></span>
+            </div>
+            <p id="quiz-question-text" class="font-mincho-title font-bold text-base sm:text-lg text-[#232220] leading-snug">
+              問題文がここに入ります
+            </p>
+          </div>
+
+          <div id="quiz-choices-grid" class="grid grid-cols-1 gap-2.5">
+            <!-- 4択ボタンをJSで生成 -->
+          </div>
+        </div>
+
+        <!-- 終了後のリザルト画面 -->
+        <div id="wash-result-overlay" class="hidden flex-1 flex flex-col items-center justify-center text-center py-2">
+          <div id="quiz-result-badge" class="text-xs font-black px-3 py-1 rounded-full mb-2">判定結果</div>
+          <h4 id="wash-rank-title" class="font-mincho-title text-2xl font-black text-[#232220] mb-3">見事クリア！</h4>
+          <div class="bg-white border-2 border-[#b88b32]/60 rounded-xl p-4 w-full max-w-xs space-y-2 mb-4 shadow-xs">
+            <div class="flex justify-between text-xs">
+              <span class="text-[#6e685f]">正解成績:</span>
+              <span id="wash-final-score" class="font-black text-base text-[#232220]">4 / 5 問正解</span>
+            </div>
+            <div class="flex justify-between text-sm border-t border-[#e5dec9] pt-2">
+              <span class="text-[#8f691e] font-bold">獲得賃金（小判）:</span>
+              <span id="wash-reward-koban" class="font-black text-lg text-[#b88b32]">+1,000 両</span>
+            </div>
+            <div id="wash-reward-shard-row" class="flex justify-between text-xs text-[#3f6475]">
+              <span>職人褒美（染料）:</span>
+              <span id="wash-reward-shard" class="font-bold">+5 滴</span>
+            </div>
+          </div>
+          <div class="flex gap-2.5 w-full max-w-xs">
+            <button onclick="startWashGame()" class="flex-1 py-2.5 rounded-xl bg-[#e8e2d5] hover:bg-[#dcd4c4] text-[#232220] font-bold text-xs sm:text-sm border border-[#bfb6a4]">
+              もう一度挑戦
+            </button>
+            <button onclick="closeWashMinigame()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-b from-[#5c717a] to-[#3f5057] text-white font-black text-xs sm:text-sm shadow">
+              染物処へ戻る
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 確認・通知トースト＆リセットモーダル ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== 称号一覧・進捗モーダル ==================== -->
+  <div id="titles-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeTitlesModal(event)">
+    <div class="bg-[#fcfaf4] edo-frame rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+      <!-- ヘッダー -->
+      <div class="bg-[#272624] text-[#f6f3eb] px-4 sm:px-5 py-3.5 flex items-center justify-between border-b-2 border-[#b88b32]">
+        <div>
+          <h3 class="font-mincho-title text-lg sm:text-xl font-black flex items-center gap-2">
+            <span>🏅 染師の称号・達成進捗帳</span>
+            <span id="modal-title-count" class="text-xs bg-[#b88b32] text-[#1f1b13] px-2 py-0.5 rounded-full font-black">1 / 20 獲得</span>
+          </h3>
+          <p class="text-[11px] text-[#c7c2b8] mt-0.5">図鑑コンプや各色系統制覇などの進捗を確認し、好きな称号を装備できます</p>
+        </div>
+        <button onclick="closeTitlesModal()" class="text-xs px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold">
+          閉じる
+        </button>
+      </div>
+
+      <!-- 全体称号達成プログレス＆フィルター -->
+      <div class="bg-[#efe9dc] px-4 sm:px-5 py-3 border-b border-[#d4cbb8] space-y-2.5">
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span class="text-[#3c3a36] whitespace-nowrap">称号獲得進捗:</span>
+          <div class="flex-1 h-2.5 bg-[#d6cfc0] rounded-full overflow-hidden border border-[#bfb5a2]">
+            <div id="titles-overall-bar" class="h-full bg-gradient-to-r from-[#5c717a] to-[#b88b32] transition-all duration-300" style="width: 5%"></div>
+          </div>
+          <span id="titles-overall-pct" class="text-[#8f691e] font-black tabular-nums">5.0%</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex gap-1.5">
+            <button onclick="setTitleFilter('all')" id="tfilter-all" class="px-2.5 py-1 rounded-lg font-bold bg-[#2c3539] text-white">すべて</button>
+            <button onclick="setTitleFilter('unlocked')" id="tfilter-unlocked" class="px-2.5 py-1 rounded-lg font-bold bg-white text-[#3c3a36] border border-[#c9c0b1]">獲得済み</button>
+            <button onclick="setTitleFilter('locked')" id="tfilter-locked" class="px-2.5 py-1 rounded-lg font-bold bg-white text-[#3c3a36] border border-[#c9c0b1]">挑戦中（未獲得）</button>
+          </div>
+          <div class="text-[11px] text-[#5e5a52]">
+            装備中: <strong id="modal-equipped-name" class="text-[#8f691e]">見習い染師</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 称号リスト本体 -->
+      <div id="titles-list-grid" class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- JSで動的生成 -->
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#fcfaf4] edo-frame rounded-2xl max-w-sm w-full p-5 text-center space-y-4">
+      <h3 class="font-mincho-title text-lg font-black text-[#a83f39]">データ初期化の確認</h3>
+      <p class="text-xs sm:text-sm text-[#3c3a36]">
+        これまでに集めた全250種の色見本データと小判がすべて初期状態に戻ります。よろしいですか？
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="py-2 rounded-xl border border-[#8c857b] font-bold text-sm">
+          やめる
+        </button>
+        <button onclick="executeReset()" class="py-2 rounded-xl bg-[#a83f39] text-white font-bold text-sm">
+          初期化する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 5. 水洗い仕事（全43項目ランダム5問クイズ・4問正解でクリア）ロジック
+     * ============================================================================
+     */
+    const QUIZ_BANK = [
+      { cat: "基本性格・日常", q: "藍鼠の性格タイプはどれ？", a: "静かなる世界構築家（マイペースな内向型クリエイター）", d: ["熱血なる現場指揮官（行動派のリーダー）", "自由奔放な旅人（気まぐれ冒険家）", "完璧主義の理論家（ストイックな分析官）"] },
+      { cat: "基本性格・日常", q: "藍鼠の人間関係のスタイルはどれ？", a: "少人数で深くじっくり付き合う派", d: ["大人数でワイワイ盛り上がる派", "一期一会で広く浅く繋がる派", "誰とも関わらず完全孤立する派"] },
+      { cat: "基本性格・日常", q: "藍鼠の弱点・苦手な環境はどれ？", a: "人混み、狭い場所（閉所恐怖症ぎみ）", d: ["高い場所、ジェットコースター", "静かすぎる図書館や深夜の部屋", "暑すぎる真夏の砂浜"] },
+      { cat: "基本性格・日常", q: "藍鼠の一番好きな色はどれ？", a: "藍鼠色（あいねずいろ）", d: ["深緋色（こきひいろ）", "山吹色（やまぶきいろ）", "常盤緑（ときわみどり）"] },
+      { cat: "基本性格・日常", q: "藍鼠の休日の起床時間は何時？", a: "9:00", d: ["6:30", "11:30", "13:00"] },
+      { cat: "基本性格・日常", q: "藍鼠が毎日開く2つのアプリの組み合わせはどれ？", a: "Discord、SBI証券", d: ["Instagram、TikTok", "X（旧Twitter）、YouTube Music", "LINE、楽天証券"] },
+      { cat: "基本性格・日常", q: "藍鼠の得意科目と苦手科目の組み合わせはどれ？", a: "得意は社会・数学、苦手は英語", d: ["得意は英語・国語、苦手は数学", "得意は理科・体育、苦手は社会", "得意は音楽・美術、苦手は理科"] },
+      { cat: "基本性格・日常", q: "藍鼠が子供の頃によくしていた遊びはどれ？", a: "こま、けんだま", d: ["めんこ、ビー玉", "一輪車、竹馬", "あやとり、おはじき"] },
+      { cat: "基本性格・日常", q: "藍鼠が収集しているものは何？", a: "レコード（特にJazzならなんでも）", d: ["古い切手と記念硬貨", "ご当地マグネットとキーホルダー", "ヴィンテージの万年筆"] },
+      { cat: "基本性格・日常", q: "藍鼠にとって理想の作業部屋はどんな空間？", a: "レコードプレイヤーとPCがある空間", d: ["大型テレビとソファだけの空間", "本棚に囲まれた畳の和室", "防音室にドラムセットがある空間"] },
+      { cat: "レア情報・夢", q: "藍鼠の一番の超レア秘密はどれ？", a: "親が山を持っている", d: ["実は無人島の権利を持っている", "自宅の地下に秘密のワインセラーがある", "祖先が有名な戦国武将の軍師だった"] },
+      { cat: "レア情報・夢", q: "藍鼠が1億円当たったら買う物はどれ？", a: "かっこいい水上バイク", d: ["高級スポーツカー", "都心のタワーマンション", "純金の延べ棒"] },
+      { cat: "食・リラックス", q: "藍鼠の苦手な飲み物はどれ？", a: "コーヒー、お酒（父が弱いため自分も弱い）", d: ["緑茶、ほうじ茶", "炭酸飲料、スポーツドリンク", "牛乳、ココア"] },
+      { cat: "食・リラックス", q: "藍鼠が普段よく飲むお茶はどれ？", a: "阿波番茶", d: ["ジャスミン茶", "ルイボスティー", "抹茶入り玄米茶"] },
+      { cat: "食・リラックス", q: "藍鼠が愛用しているマグカップはどれ？", a: "大谷焼のマグカップ", d: ["備前焼の湯呑み", "有田焼のティーカップ", "ステンレス製の真空タンブラー"] },
+      { cat: "食・リラックス", q: "藍鼠のおしるこのこだわりはどっち派？", a: "圧倒的こしあん派", d: ["圧倒的つぶあん派", "白あん派", "おしるこは食べない派"] },
+      { cat: "食・リラックス", q: "藍鼠のお刺身の推しネタの組み合わせはどれ？", a: "赤貝、ひらめ", d: ["大トロ、サーモン", "ウニ、イクラ", "カンパチ、甘エビ"] },
+      { cat: "食・リラックス", q: "藍鼠のコンビニ（セブンイレブン）の定番商品はどれ？", a: "芋けんぴ、おでん（餅巾着）", d: ["ななチキ、ツナマヨおにぎり", "冷凍たこ焼き、プリン", "カレーパン、カフェラテ"] },
+      { cat: "食・リラックス", q: "藍鼠の推しラーメン味はどれ？", a: "醤油、塩", d: ["濃厚豚骨、家系", "札幌味噌、担々麺", "魚介つけ麺、二郎系"] },
+      { cat: "食・リラックス", q: "藍鼠のみそ汁・鍋の推し具材の組み合わせはどれ？", a: "わかめ、さばの水煮、まいたけ", d: ["とうふ、油揚げ、ねぎ", "じゃがいも、玉ねぎ、キャベツ", "豚バラ、白菜、えのき"] },
+      { cat: "食・リラックス", q: "藍鼠のお風呂のこだわりはどれ？", a: "ヒノキの入浴剤", d: ["ゆず湯と炭酸バブ", "ラベンダーのアロマオイル", "43度以上の熱いシャワーだけ"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠が一番好きなRPGはどれ？", a: "ドラゴンクエスト（特にドラクエ3）", d: ["ファイナルファンタジー（特にFF7）", "ポケットモンスター（特に金・銀）", "クロノ・トリガー"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠のマイクラの推しブロックは何？", a: "鉄ブロック", d: ["ダイヤモンドブロック", "黒曜石", "クォーツブロック"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠のマイクラの推し武器は何？", a: "激流のトライデント", d: ["鋭さVのネザライトの剣", "無限の弓", "忠誠のトライデント"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠のマイクラの得意・好きな建築スタイルはどれ？", a: "和風建築（お城など）", d: ["近代的な高層ビル街", "ファンタジー風の西洋城", "地下の巨大自動工場"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠が人生のアニメ映画として挙げている作品はどれ？", a: "楽園追放 -Expelled from Paradise-（初代）", d: ["君の名は。", "サマーウォーズ", "もののけ姫"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠の推しミステリー小説はどれ？", a: "東野圭吾『ブラック・ショーマン』", d: ["綾辻行人『十角館の殺人』", "伊坂幸太郎『ゴールデンスランバー』", "米澤穂信『氷菓』"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠の推し漫画（強いて言うなら）はどれ？", a: "ドラえもん", d: ["ONE PIECE", "名探偵コナン", "HUNTER×HUNTER"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠の推しボカロキャラは誰？", a: "重音テト", d: ["鏡音リン", "巡音ルカ", "GUMI"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠の好きなボカロ曲はどれ？", a: "rabbit（john / 初音ミク）", d: ["千本桜（黒うさP）", "シャルル（バルーン）", "メルト（ryo）"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠の好きな邦楽の曲はどれ？", a: "飛燕（米津玄師）", d: ["Lemon（米津玄師）", "白日（King Gnu）", "Pretender（Official髭男dism）"] },
+      { cat: "ゲーム・エンタメ", q: "藍鼠がよく見るYouTube動画のジャンルはどれ？", a: "インクリメンタルゲームのゆっくり実況", d: ["ホラーゲームの絶叫生配信", "料理研究家の大食い動画", "最新のガジェット開封レビュー"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が一番好きな季節はどれ？", a: "秋（夏も好き、四季すべて好き）", d: ["冬だけが圧倒的に好き", "春だけが唯一好き", "梅雨の時期が一番好き"] },
+      { cat: "自然・旅・スキル", q: "藍鼠の好きな秋の風物詩はどれ？", a: "サンマ、デカい月", d: ["紅葉狩り、焼き芋", "ハロウィン、コスモス畑", "運動会、読書週間"] },
+      { cat: "自然・旅・スキル", q: "藍鼠の好きな現実の生き物の組み合わせはどれ？", a: "クワガタ、カエル", d: ["柴犬、三毛猫", "フクロウ、ハリネズミ", "ペンギン、イルカ"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が行ってみたい場所はどこ？", a: "宮崎県、屋久島", d: ["北海道、知床半島", "沖縄県、石垣島", "青森県、白神山地"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が屋久島で見たいものは何？", a: "大杉（屋久杉）", d: ["ウミガメの産卵", "白谷雲水峡の苔", "トビウオ漁"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が一番好き・行きたいお城はどこ？", a: "岡山城", d: ["姫路城", "松本城", "熊本城"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が習得したい2大スキルはどれ？", a: "プログラミング、カメラ", d: ["英語会話、料理", "動画編集、イラスト", "ギター演奏、投資分析"] },
+      { cat: "自然・旅・スキル", q: "藍鼠の推しのカメラメーカーはどこ？", a: "Canon（キヤノン）", d: ["SONY（ソニー）", "Nikon（ニコン）", "FUJIFILM（富士フイルム）"] },
+      { cat: "自然・旅・スキル", q: "藍鼠がCanonのカメラで撮りたい風景はどれ？", a: "海と夕日（＋屋久島の大杉）", d: ["都会の夜景とレーザービーム", "満開の桜と新幹線", "雪山のオーロラ"] },
+      { cat: "自然・旅・スキル", q: "藍鼠が使っている言語と作りたい物の組み合わせはどれ？", a: "Pythonで株の自動売買システムを作りたい", d: ["C++で3Dアクションゲームを作りたい", "Swiftで家計簿アプリを作りたい", "RubyでSNSサイトを作りたい"] },
+      { cat: "自然・旅・スキル", q: "藍鼠の将来の夢と「最初に育てたい作物」の組み合わせはどれ？", a: "農業（最初に育てたいのはさつまいも、次にぶどう）", d: ["農業（最初に育てたいのはお米、次にりんご）", "カフェ経営（自家焙煎のコーヒー豆）", "漁業（真鯛とヒラメの養殖）"] }
+    ];
+
+    let quizState = {
+      questions: [],
+      currentIndex: 0,
+      correctCount: 0,
+      locked: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function openWashMinigame() {
+      document.getElementById('wash-modal').classList.remove('hidden');
+      document.getElementById('wash-start-overlay').classList.remove('hidden');
+      document.getElementById('quiz-play-area').classList.add('hidden');
+      document.getElementById('wash-result-overlay').classList.add('hidden');
+      document.getElementById('quiz-progress').textContent = '1 / 5';
+      document.getElementById('quiz-correct-count').textContent = '0';
+    }
+
+    function closeWashMinigame() {
+      document.getElementById('wash-modal').classList.add('hidden');
+    }
+
+    function startWashGame() {
+      // 全43問からランダムに5問選出
+      quizState.questions = shuffleArray(QUIZ_BANK).slice(0, 5);
+      quizState.currentIndex = 0;
+      quizState.correctCount = 0;
+      quizState.locked = false;
+
+      document.getElementById('wash-start-overlay').classList.add('hidden');
+      document.getElementById('wash-result-overlay').classList.add('hidden');
+      document.getElementById('quiz-play-area').classList.remove('hidden');
+
+      sfx.playPluck(523.25, 0.25, 0.14);
+      renderCurrentQuizQuestion();
+    }
+
+    function renderCurrentQuizQuestion() {
+      const idx = quizState.currentIndex;
+      const item = quizState.questions[idx];
+      quizState.locked = false;
+
+      document.getElementById('quiz-progress').textContent = `${idx + 1} / 5`;
+      document.getElementById('quiz-correct-count').textContent = quizState.correctCount;
+      document.getElementById('quiz-category-tag').textContent = item.cat;
+      document.getElementById('quiz-feedback-badge').textContent = '';
+      document.getElementById('quiz-question-text').textContent = `Q${idx + 1}. ${item.q}`;
+
+      const choices = shuffleArray([
+        { text: item.a, isCorrect: true },
+        ...item.d.map(text => ({ text, isCorrect: false }))
+      ]);
+
+      const grid = document.getElementById('quiz-choices-grid');
+      grid.innerHTML = '';
+
+      const labels = ['一', '二', '三', '四'];
+      choices.forEach((choice, cIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3.5 py-3 rounded-xl bg-white hover:bg-[#efe9dc] border-2 border-[#c9c0b1] font-bold text-xs sm:text-sm text-[#232220] transition flex items-center gap-2.5 shadow-2xs';
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-[#3c3a36] text-[#f6f3eb] text-xs font-black flex items-center justify-center shrink-0">${labels[cIdx]}</span>
+          <span class="leading-snug">${choice.text}</span>
+        `;
+        btn.onclick = () => handleQuizAnswer(btn, choice.isCorrect, choices);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, isCorrect, choices) {
+      if (quizState.locked) return;
+      quizState.locked = true;
+
+      const feedback = document.getElementById('quiz-feedback-badge');
+      const allBtns = document.getElementById('quiz-choices-grid').querySelectorAll('button');
+
+      allBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (choices[i].isCorrect) {
+          btn.classList.remove('bg-white', 'border-[#c9c0b1]');
+          btn.classList.add('bg-[#e3f3ea]', 'border-[#2e7d52]', 'text-[#1b4d32]');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-white', 'border-[#c9c0b1]');
+          btn.classList.add('bg-[#fbe6e5]', 'border-[#a83f39]', 'text-[#73231f]');
+        }
+      });
+
+      if (isCorrect) {
+        quizState.correctCount += 1;
+        document.getElementById('quiz-correct-count').textContent = quizState.correctCount;
+        feedback.textContent = '⭕ 正解！';
+        feedback.className = 'text-xs font-black text-[#2e7d52]';
+        sfx.playPluck(659.25, 0.3, 0.15);
+      } else {
+        feedback.textContent = '❌ 不正解…';
+        feedback.className = 'text-xs font-black text-[#a83f39]';
+        sfx.playPluck(196.00, 0.3, 0.15);
+      }
+
+      setTimeout(() => {
+        quizState.currentIndex += 1;
+        if (quizState.currentIndex < 5) {
+          renderCurrentQuizQuestion();
+        } else {
+          finishWashGame();
+        }
+      }, 950);
+    }
+
+    function finishWashGame() {
+      const correct = quizState.correctCount;
+      const cleared = correct >= 4;
+
+      let rewardKoban = 150;
+      let rewardShards = 0;
+      let title = 'あと一歩！修業やり直し';
+      let badgeText = '不合格（4問以上でクリア）';
+      let badgeClass = 'bg-[#fbe6e5] text-[#a83f39] border border-[#a83f39]';
+
+      if (correct === 5) {
+        rewardKoban = 1500;
+        rewardShards = 15;
+        title = '全問正解！完全理解の極み！';
+        badgeText = '大成功・パーフェクトクリア';
+        badgeClass = 'bg-[#fff3cc] text-[#8f691e] border border-[#b88b32]';
+      } else if (correct === 4) {
+        rewardKoban = 1000;
+        rewardShards = 5;
+        title = '見事クリア！立派な目利き！';
+        badgeText = '仕事達成・クリア！';
+        badgeClass = 'bg-[#e3f3ea] text-[#2e7d52] border border-[#2e7d52]';
+      }
+
+      gameState.koban += rewardKoban;
+      gameState.shards += rewardShards;
+      if (cleared) {
+        gameState.quizClears = (gameState.quizClears || 0) + 1;
+      }
+      saveState();
+      checkTitles(true);
+      updateHeaderUI();
+
+      document.getElementById('quiz-play-area').classList.add('hidden');
+      document.getElementById('wash-result-overlay').classList.remove('hidden');
+
+      const badgeEl = document.getElementById('quiz-result-badge');
+      badgeEl.textContent = badgeText;
+      badgeEl.className = `text-xs font-black px-3 py-1 rounded-full mb-2 ${badgeClass}`;
+
+      document.getElementById('wash-rank-title').textContent = title;
+      document.getElementById('wash-final-score').textContent = `${correct} / 5 問正解`;
+      document.getElementById('wash-reward-koban').textContent = `+${rewardKoban.toLocaleString()} 両`;
+      document.getElementById('wash-reward-shard').textContent = `+${rewardShards} 滴`;
+
+      sfx.playRaritySound(correct === 5 ? 'SSR' : (cleared ? 'SR' : 'N'));
+    }
+
+    /**
+     * ============================================================================
+     * 1. 和風効果音シンセサイザー (Web Audio API)
+     * ============================================================================
+     */
+    class EdoAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playPluck(freq = 440, duration = 0.4, vol = 0.15) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + duration);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      playRaritySound(maxRarity) {
+        if (this.muted) return;
+        if (maxRarity === 'LR') {
+          [293.66, 329.63, 440.00, 493.88, 587.33, 659.25, 880.00, 1174.66].forEach((f, i) => {
+            setTimeout(() => this.playPluck(f, 1.1, 0.2), i * 80);
+          });
+        } else if (maxRarity === 'UR') {
+          [329.63, 349.23, 440.00, 493.88, 523.25, 659.25, 880.00].forEach((f, i) => {
+            setTimeout(() => this.playPluck(f, 0.9, 0.18), i * 85);
+          });
+        } else if (maxRarity === 'SSR') {
+          [329.63, 440.00, 493.88, 659.25].forEach((f, i) => {
+            setTimeout(() => this.playPluck(f, 0.7, 0.16), i * 95);
+          });
+        } else if (maxRarity === 'SR') {
+          [329.63, 440.00, 523.25].forEach((f, i) => {
+            setTimeout(() => this.playPluck(f, 0.55, 0.14), i * 90);
+          });
+        } else {
+          this.playPluck(440, 0.35, 0.12);
+        }
+      }
+
+      toggle() {
+        this.muted = !this.muted;
+        const icon = document.getElementById('sound-icon');
+        if (icon) icon.textContent = this.muted ? '🔇' : '🔊';
+      }
+    }
+
+    const sfx = new EdoAudio();
+    document.getElementById('sound-toggle').addEventListener('click', () => sfx.toggle());
+
+    /**
+     * ============================================================================
+     * 2. 全250種類の「〇〇ねず」伝統色データベース生成エンジン
+     * ============================================================================
+     */
+    const BASE_NEZUMI_COLORS = [
+      { name: "藍鼠", kana: "あいねず", hex: "#5C717A", hue: "青", rarity: "LR", desc: "【至高の唯一色】江戸の粋人が最も愛した、深みのある藍みを帯びた上品な灰色。百鼠の頂点に君臨する特別色。" },
+      { name: "利休鼠", kana: "りきゅうねず", hex: "#768276", hue: "緑", rarity: "SSR", desc: "千利休が好んだとされる、穏やかな緑みを帯びた灰汁色。わび・さびの美意識を体現する名色。" },
+      { name: "銀鼠", kana: "ぎんねず", hex: "#9FA3A6", hue: "無彩", rarity: "SR", desc: "銀のように上品な光沢を感じさせる明るく澄んだ灰色。江戸の町人文化で広く愛された定番色。" },
+      { name: "桜鼠", kana: "さくらねず", hex: "#B9A1A6", hue: "赤", rarity: "SSR", desc: "ほのかな桜の花びらの紅を溶かし込んだ、優しく雅やかな薄灰色。" },
+      { name: "藤鼠", kana: "ふじねず", hex: "#8E8A9E", hue: "紫", rarity: "SR", desc: "藤の花のような気品ある青紫を含んだ灰色。女性や文化人に好まれた風雅な色合い。" },
+      { name: "鳩羽鼠", kana: "はとばねず", hex: "#7D7584", hue: "紫", rarity: "SR", desc: "山鳩の羽根のような、紫と青が溶け合う深く落ち着いた灰色。" },
+      { name: "深川鼠", kana: "ふかがわねず", hex: "#859E9A", hue: "青", rarity: "SSR", desc: "江戸・深川の辰巳芸者が好んで着こなした、粋で涼やかな青緑みの灰色。" },
+      { name: "紅消鼠", kana: "べにけしねず", hex: "#786366", hue: "赤", rarity: "SR", desc: "鮮やかな紅を灰汁で消したような、渋みと色気を併せ持つ赤紫系の鼠色。" },
+      { name: "消炭鼠", kana: "けしずみねず", hex: "#474645", hue: "無彩", rarity: "R", desc: "火を消した炭のように深く重厚な暗灰色。黒よりも柔らかく粋な印象を与える。" },
+      { name: "素鼠", kana: "すねず", hex: "#8B8C89", hue: "無彩", rarity: "N", desc: "混じりけのない純粋な鼠色。すべての百鼠の基本となる静かな中間灰。" },
+      { name: "白鼠", kana: "しろねず", hex: "#C8C9C4", hue: "無彩", rarity: "R", desc: "白に限りなく近い繊細な淡灰色。清楚で洗練された江戸の美意識を表す。" },
+      { name: "濃鼠", kana: "こいねず", hex: "#545658", hue: "無彩", rarity: "N", desc: "しっかりと深く染め上げた重みのある鼠色。" },
+      { name: "薄鼠", kana: "うすねず", hex: "#B2B4B2", hue: "無彩", rarity: "N", desc: "淡く軽やかに染め上げた優しい薄灰色。" },
+      { name: "丼鼠", kana: "どぶねず", hex: "#4D4E4F", hue: "無彩", rarity: "N", desc: "藍を何度も重ねて染め上げた、黒に近いほど深い濃灰色。" },
+      { name: "柳鼠", kana: "やなぎねず", hex: "#96A394", hue: "緑", rarity: "R", desc: "芽吹き始めた柳の葉のような、柔らかな黄緑みを含んだ灰色。" },
+      { name: "松葉鼠", kana: "まつばねず", hex: "#6B7B6A", hue: "緑", rarity: "R", desc: "常盤の松葉の深い緑を落ち着かせた渋みのある緑灰色。" },
+      { name: "梅鼠", kana: "うめねず", hex: "#9E7E82", hue: "赤", rarity: "R", desc: "早春の紅梅の香りを思わせる、温かみのある赤み灰色。" },
+      { name: "葡萄鼠", kana: "ぶどうねず", hex: "#6E5A68", hue: "紫", rarity: "SR", desc: "熟した山葡萄のような深みと艶のある赤紫系の鼠色。" },
+      { name: "柿渋鼠", kana: "かきしぶねず", hex: "#8A6D5D", hue: "茶", rarity: "R", desc: "柿渋で染め重ねたような、素朴で味わい深い赤茶みの灰色。" },
+      { name: "茶鼠", kana: "ちゃねず", hex: "#857A70", hue: "茶", rarity: "N", desc: "四十八茶と百鼠が交わる、穏やかで使いやすい茶み灰色。" },
+      { name: "浅葱鼠", kana: "あさぎねず", hex: "#6F8F96", hue: "青", rarity: "SR", desc: "澄んだ浅葱色に鼠を掛け合わせた、爽やかで粋な青緑灰色。" },
+      { name: "納戸鼠", kana: "なんどねず", hex: "#536D75", hue: "青", rarity: "SR", desc: "江戸の定番・納戸色をさらに渋く染め上げた深い青灰色。" },
+      { name: "錆鼠", kana: "さびねず", hex: "#637275", hue: "青", rarity: "R", desc: "鉄錆のような趣を帯びた、渋く重厚な青み灰色。" },
+      { name: "暁鼠", kana: "あかつきねず", hex: "#9B878C", hue: "赤", rarity: "SR", desc: "夜明け前の空にほのかな茜が差す瞬間を写し取った幻想的な灰色。" },
+      { name: "牡丹鼠", kana: "ぼたんねず", hex: "#8F6A7B", hue: "赤", rarity: "SSR", desc: "百花の王・牡丹の華やかさを粋な鼠色で包み込んだ気品ある色。" }
+    ];
+
+    const PREFIX_STYLES = [
+      { pre: "淡", kanaPre: "うす", lShift: 14, sShift: -4, rarity: "N", descAdd: "淡く澄んだ水で溶いたような軽やかな染め上がり。" },
+      { pre: "濃", kanaPre: "こい", lShift: -14, sShift: 4, rarity: "N", descAdd: "染料を幾度も重ねて深みを極めた重厚な染め上がり。" },
+      { pre: "錆", kanaPre: "さび", lShift: -6, sShift: -8, rarity: "R", descAdd: "鉄媒染による渋みと侘びの趣を加えた通好みの色調。" },
+      { pre: "霧", kanaPre: "きり", lShift: 10, sShift: -10, rarity: "R", descAdd: "朝霧に煙る江戸の川面のように柔らかく霞んだ風合い。" },
+      { pre: "霞", kanaPre: "かすみ", lShift: 8, sShift: -6, rarity: "R", descAdd: "春霞の向こうに浮かぶ景色のような穏やかな発色。" },
+      { pre: "宵", kanaPre: "よい", lShift: -16, sShift: 2, rarity: "SR", descAdd: "夕闇が迫る宵の口の静寂を映し込んだ妖艶な色合い。" },
+      { pre: "霜", kanaPre: "しも", lShift: 16, sShift: -12, rarity: "SR", descAdd: "初霜が降りた朝のように凛と澄み切った白みのある色調。" },
+      { pre: "濡れ", kanaPre: "ぬれ", lShift: -10, sShift: 8, rarity: "SSR", descAdd: "雨に濡れた絹織物のような艶やかさと深みを持つ極上の染め。" },
+      { pre: "秘伝", kanaPre: "ひでん", lShift: -4, sShift: 12, rarity: "UR", descAdd: "老舗染物処の奥義によってのみ生み出される幻の逸品色。" }
+    ];
+
+    function adjustHexColor(hex, lShift, sShift) {
+      let r = parseInt(hex.slice(1, 3), 16) / 255;
+      let g = parseInt(hex.slice(3, 5), 16) / 255;
+      let b = parseInt(hex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      l = Math.max(0.14, Math.min(0.88, l + lShift / 100));
+      s = Math.max(0.02, Math.min(0.65, s + sShift / 100));
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      let rOut, gOut, bOut;
+      if (s === 0) {
+        rOut = gOut = bOut = l;
+      } else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        rOut = hue2rgb(p, q, h + 1 / 3);
+        gOut = hue2rgb(p, q, h);
+        bOut = hue2rgb(p, q, h - 1 / 3);
+      }
+      const toHex = (x) => Math.round(x * 255).toString(16).padStart(2, '0').toUpperCase();
+      return `#${toHex(rOut)}${toHex(gOut)}${toHex(bOut)}`;
+    }
+
+    const ALL_COLORS = [];
+    const COLORS_BY_ID = {};
+    const COLORS_BY_RARITY = { N: [], R: [], SR: [], SSR: [], UR: [], LR: [] };
+    const RARITY_ORDER = { LR: 6, UR: 5, SSR: 4, SR: 3, R: 2, N: 1 };
+
+    (function buildAll250Colors() {
+      let idCounter = 1;
+      BASE_NEZUMI_COLORS.forEach(base => {
+        const item = {
+          id: idCounter++,
+          name: base.name,
+          kana: base.kana,
+          hex: base.hex,
+          hue: base.hue,
+          rarity: base.rarity,
+          desc: base.desc
+        };
+        ALL_COLORS.push(item);
+      });
+
+      PREFIX_STYLES.forEach(style => {
+        BASE_NEZUMI_COLORS.forEach(base => {
+          if (ALL_COLORS.length >= 250) return;
+          const item = {
+            id: idCounter++,
+            name: `${style.pre}${base.name}`,
+            kana: `${style.kanaPre}${base.kana}`,
+            hex: adjustHexColor(base.hex, style.lShift, style.sShift),
+            hue: base.hue,
+            rarity: style.rarity,
+            desc: `${base.desc} ${style.descAdd}`
+          };
+          ALL_COLORS.push(item);
+        });
+      });
+
+      ALL_COLORS.forEach(c => {
+        COLORS_BY_ID[c.id] = c;
+        if (COLORS_BY_RARITY[c.rarity]) {
+          COLORS_BY_RARITY[c.rarity].push(c);
+        }
+      });
+    })();
+
+    const RARITY_META = {
+      N:   { label: '並 (N)',   badgeClass: 'bg-[#e6e2d8] text-[#4a4742]', shards: 3,  refund: 20, exchangeCost: 15 },
+      R:   { label: '上 (R)',   badgeClass: 'bg-[#d6e4ea] text-[#2c4f5e]', shards: 8,  refund: 40, exchangeCost: 35 },
+      SR:  { label: '特 (SR)',  badgeClass: 'bg-[#f7e7be] text-[#7a5610]', shards: 20, refund: 80, exchangeCost: 80 },
+      SSR: { label: '極 (SSR)', badgeClass: 'bg-[#f5d5dc] text-[#85273b]', shards: 50, refund: 150, exchangeCost: 200 },
+      UR:  { label: '秘伝 (UR)', badgeClass: 'bg-gradient-to-r from-[#f7e39c] to-[#d6ebf2] text-[#232220]', shards: 120, refund: 300, exchangeCost: 500 },
+      LR:  { label: '至高 (LR)', badgeClass: 'bg-gradient-to-r from-[#243b45] via-[#5c717a] to-[#b88b32] text-[#fff6d6] border border-[#f5df98]', shards: 300, refund: 1000, exchangeCost: 1000 }
+    };
+
+    /**
+     * ============================================================================
+     * 3. ゲーム状態管理・称号進捗システム・セーブ＆ロード
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'edo_nezumi_gacha_v2';
+    let gameState = {
+      koban: 1000,
+      shards: 0,
+      totalPulls: 0,
+      quizClears: 0,
+      owned: {},
+      latestColorId: null,
+      unlockedTitles: ['novice'],
+      equippedTitle: 'novice'
+    };
+
+    function getHueCounts() {
+      const totals = { '無彩': 0, '青': 0, '赤': 0, '緑': 0, '茶': 0, '紫': 0 };
+      const owned = { '無彩': 0, '青': 0, '赤': 0, '緑': 0, '茶': 0, '紫': 0 };
+      ALL_COLORS.forEach(c => {
+        if (totals[c.hue] !== undefined) {
+          totals[c.hue]++;
+          if (gameState.owned[c.id]) owned[c.hue]++;
+        }
+      });
+      return { totals, owned };
+    }
+
+    function getRarityCounts() {
+      const totals = { LR: 0, UR: 0, SSR: 0, SR: 0, R: 0, N: 0 };
+      const owned = { LR: 0, UR: 0, SSR: 0, SR: 0, R: 0, N: 0 };
+      ALL_COLORS.forEach(c => {
+        totals[c.rarity]++;
+        if (gameState.owned[c.id]) owned[c.rarity]++;
+      });
+      return { totals, owned };
+    }
+
+    const TITLE_DEFINITIONS = [
+      {
+        id: 'novice',
+        name: '見習い染師',
+        rank: '初伝',
+        desc: '百鼠の世界へ足を踏み入れた証',
+        unit: '種',
+        getProgress: () => ({ current: Math.min(Object.keys(gameState.owned).length, 1), target: 1, alwaysUnlocked: true })
+      },
+      {
+        id: 'apprentice',
+        name: '駆け出し染師',
+        rank: '初伝',
+        desc: '図鑑を 15種 以上染め上げる',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 15 })
+      },
+      {
+        id: 'journeyman',
+        name: '一人前の紺屋',
+        rank: '中伝',
+        desc: '図鑑を 50種 以上染め上げる',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 50 })
+      },
+      {
+        id: 'veteran',
+        name: '熟練染物師',
+        rank: '中伝',
+        desc: '図鑑を 100種 以上染め上げる',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 100 })
+      },
+      {
+        id: 'seeker',
+        name: '百鼠の探究者',
+        rank: '奥伝',
+        desc: '図鑑を 150種 以上染め上げる',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 150 })
+      },
+      {
+        id: 'master',
+        name: '大親方・粋の体現者',
+        rank: '奥伝',
+        desc: '図鑑を 200種 以上染め上げる',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 200 })
+      },
+      {
+        id: 'complete_250',
+        name: '江戸人間国宝・百鼠の極み',
+        rank: '至高',
+        desc: '全250種の「〇〇ねず」を完全コンプリート！',
+        unit: '種',
+        getProgress: () => ({ current: Object.keys(gameState.owned).length, target: 250 })
+      },
+      {
+        id: 'ainezu_chosen',
+        name: '藍鼠に愛されし者',
+        rank: '至高',
+        desc: '唯一無二の至高(LR)「藍鼠（あいねず）」を獲得する',
+        unit: '種',
+        getProgress: () => ({ current: gameState.owned[1] ? 1 : 0, target: 1 })
+      },
+      {
+        id: 'ur_collector',
+        name: '秘伝の継承者',
+        rank: '奥伝',
+        desc: '秘伝(UR)の鼠色を 5種 以上集める',
+        unit: '種',
+        getProgress: () => ({ current: getRarityCounts().owned.UR, target: 5 })
+      },
+      {
+        id: 'ur_complete',
+        name: '秘伝奥義・完全制覇',
+        rank: '至高',
+        desc: 'すべての秘伝(UR)の鼠色をコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const rc = getRarityCounts();
+          return { current: rc.owned.UR, target: rc.totals.UR };
+        }
+      },
+      {
+        id: 'ssr_complete',
+        name: '極上の審美眼',
+        rank: '奥伝',
+        desc: 'すべての極(SSR)の鼠色をコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const rc = getRarityCounts();
+          return { current: rc.owned.SSR, target: rc.totals.SSR };
+        }
+      },
+      {
+        id: 'hue_mono',
+        name: '銀墨の達人',
+        rank: '奥伝',
+        desc: '無彩・銀墨系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['無彩'], target: hc.totals['無彩'] };
+        }
+      },
+      {
+        id: 'hue_blue',
+        name: '藍青の巨匠',
+        rank: '奥伝',
+        desc: '青・藍・浅葱系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['青'], target: hc.totals['青'] };
+        }
+      },
+      {
+        id: 'hue_red',
+        name: '紅桜の粋人',
+        rank: '奥伝',
+        desc: '赤・桜・紅梅系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['赤'], target: hc.totals['赤'] };
+        }
+      },
+      {
+        id: 'hue_green',
+        name: '利休の継承者',
+        rank: '奥伝',
+        desc: '緑・柳・利休系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['緑'], target: hc.totals['緑'] };
+        }
+      },
+      {
+        id: 'hue_brown',
+        name: '四十八茶の通人',
+        rank: '奥伝',
+        desc: '茶・柿・朽葉系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['茶'], target: hc.totals['茶'] };
+        }
+      },
+      {
+        id: 'hue_purple',
+        name: '藤紫の風雅',
+        rank: '奥伝',
+        desc: '紫・藤・葡萄系の鼠色をすべてコンプリートする',
+        unit: '種',
+        getProgress: () => {
+          const hc = getHueCounts();
+          return { current: hc.owned['紫'], target: hc.totals['紫'] };
+        }
+      },
+      {
+        id: 'pulls_100',
+        name: '百反染め上げ師',
+        rank: '中伝',
+        desc: '累計 100回 反物を染め上げる',
+        unit: '回',
+        getProgress: () => ({ current: gameState.totalPulls, target: 100 })
+      },
+      {
+        id: 'pulls_500',
+        name: '五百反の大染匠',
+        rank: '奥伝',
+        desc: '累計 500回 反物を染め上げる',
+        unit: '回',
+        getProgress: () => ({ current: gameState.totalPulls, target: 500 })
+      },
+      {
+        id: 'quiz_master',
+        name: '藍鼠の理解者',
+        rank: '奥伝',
+        desc: '水洗い仕事（クイズ）を 5回 クリアする',
+        unit: '回',
+        getProgress: () => ({ current: gameState.quizClears || 0, target: 5 })
+      }
+    ];
+
+    function checkTitles(notifyNew = true) {
+      if (!Array.isArray(gameState.unlockedTitles)) {
+        gameState.unlockedTitles = ['novice'];
+      }
+      let newlyUnlocked = [];
+      TITLE_DEFINITIONS.forEach(t => {
+        const prog = t.getProgress();
+        const isDone = prog.alwaysUnlocked || prog.current >= prog.target;
+        if (isDone && !gameState.unlockedTitles.includes(t.id)) {
+          gameState.unlockedTitles.push(t.id);
+          gameState.equippedTitle = t.id;
+          newlyUnlocked.push(t);
+        }
+      });
+
+      if (newlyUnlocked.length > 0) {
+        saveState();
+        if (notifyNew) {
+          const latest = newlyUnlocked[newlyUnlocked.length - 1];
+          showToast(`🏅 新称号獲得！「${latest.name}」を装着しました`);
+        }
+      }
+    }
+
+    let currentTitleFilter = 'all';
+    function setTitleFilter(filter) {
+      currentTitleFilter = filter;
+      ['all', 'unlocked', 'locked'].forEach(f => {
+        ['tfilter', 'pfilter'].forEach(prefix => {
+          const btn = document.getElementById(`${prefix}-${f}`);
+          if (!btn) return;
+          if (f === filter) {
+            btn.className = 'px-2.5 py-1 rounded-lg font-bold bg-[#2c3539] text-white';
+          } else {
+            btn.className = 'px-2.5 py-1 rounded-lg font-bold bg-white text-[#3c3a36] border border-[#c9c0b1]';
+          }
+        });
+      });
+      renderTitlesModal();
+      renderProgressView();
+    }
+
+    function openTitlesModal() {
+      switchTab('progress');
+    }
+
+    function closeTitlesModal(e) {
+      if (!e || e.target.id === 'titles-modal') {
+        document.getElementById('titles-modal').classList.add('hidden');
+      }
+    }
+
+    function equipTitle(id) {
+      if (!gameState.unlockedTitles.includes(id)) return;
+      gameState.equippedTitle = id;
+      saveState();
+      updateHeaderUI();
+      renderTitlesModal();
+      renderProgressView();
+      const t = TITLE_DEFINITIONS.find(item => item.id === id);
+      if (t) showToast(`称号「${t.name}」を掲げました`);
+    }
+
+    function buildTitleCardsHTML() {
+      const rankBadgeColors = {
+        '初伝': 'bg-[#e6e2d8] text-[#4a4742]',
+        '中伝': 'bg-[#d6e4ea] text-[#2c4f5e]',
+        '奥伝': 'bg-[#f7e7be] text-[#7a5610]',
+        '至高': 'bg-gradient-to-r from-[#243b45] via-[#5c717a] to-[#b88b32] text-[#fff6d6]'
+      };
+
+      let html = '';
+      TITLE_DEFINITIONS.forEach(t => {
+        const isUnlocked = gameState.unlockedTitles.includes(t.id);
+        const isEquipped = gameState.equippedTitle === t.id;
+        if (currentTitleFilter === 'unlocked' && !isUnlocked) return;
+        if (currentTitleFilter === 'locked' && isUnlocked) return;
+
+        const prog = t.getProgress();
+        const cappedCurrent = Math.min(prog.current, prog.target);
+        const pct = Math.min(100, Math.round((cappedCurrent / prog.target) * 100));
+
+        html += `
+          <div class="rounded-xl p-3.5 border-2 transition flex flex-col justify-between gap-2.5 ${
+            isEquipped
+              ? 'bg-[#fffdf5] border-[#b88b32] shadow-md'
+              : isUnlocked
+                ? 'bg-white border-[#8fa3ad] shadow-2xs'
+                : 'bg-[#f0ece1] border-[#cfc6b4]'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded ${rankBadgeColors[t.rank] || 'bg-gray-200'}">${t.rank}</span>
+                ${isEquipped
+                  ? '<span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#b88b32] text-white">装備中</span>'
+                  : isUnlocked
+                    ? '<span class="text-[10px] font-bold text-[#2e7d52]">✔ 獲得済み</span>'
+                    : `<span class="text-[10px] font-bold text-[#6e685f]">達成率 ${pct}%</span>`
+                }
+              </div>
+              <div class="font-mincho-title font-black text-base ${isUnlocked ? 'text-[#232220]' : 'text-[#5e5a52]'}">
+                ${t.name}
+              </div>
+              <p class="text-xs text-[#6e685f] mt-0.5">${t.desc}</p>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-[#5e5a52]">進捗状況</span>
+                  <span class="${isUnlocked ? 'text-[#2e7d52]' : 'text-[#2c5364]'} tabular-nums">
+                    ${cappedCurrent.toLocaleString()} / ${prog.target.toLocaleString()} ${t.unit}
+                  </span>
+                </div>
+                <div class="w-full h-2 bg-[#dfd8c8] rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${isUnlocked ? 'bg-[#2e7d52]' : 'bg-[#5c717a]'}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              ${isUnlocked
+                ? `<button onclick="equipTitle('${t.id}')" ${isEquipped ? 'disabled' : ''}
+                    class="w-full py-1.5 rounded-lg text-xs font-black transition ${
+                      isEquipped
+                        ? 'bg-[#e8e2d5] text-[#8c857b] cursor-default'
+                        : 'bg-[#2c3539] hover:bg-[#1b2226] text-[#f6f3eb]'
+                    }">
+                    ${isEquipped ? '現在装備中' : 'この称号を装備する'}
+                  </button>`
+                : `<div class="w-full py-1.5 rounded-lg text-center text-[11px] font-bold bg-[#e4ded0] text-[#7a7367]">
+                    あと ${(prog.target - cappedCurrent).toLocaleString()} ${t.unit} で解放
+                  </div>`
+              }
+            </div>
+          </div>
+        `;
+      });
+      return html;
+    }
+
+    function renderTitlesModal() {
+      const grid = document.getElementById('titles-list-grid');
+      if (!grid) return;
+
+      const totalTitles = TITLE_DEFINITIONS.length;
+      const unlockedCount = gameState.unlockedTitles.length;
+      const overallPct = ((unlockedCount / totalTitles) * 100).toFixed(1);
+
+      document.getElementById('modal-title-count').textContent = `${unlockedCount} / ${totalTitles} 獲得`;
+      document.getElementById('titles-overall-bar').style.width = `${overallPct}%`;
+      document.getElementById('titles-overall-pct').textContent = `${overallPct}%`;
+
+      const eqObj = TITLE_DEFINITIONS.find(t => t.id === gameState.equippedTitle) || TITLE_DEFINITIONS[0];
+      document.getElementById('modal-equipped-name').textContent = eqObj.name;
+      grid.innerHTML = buildTitleCardsHTML();
+    }
+
+    function renderProgressView() {
+      const inlineGrid = document.getElementById('inline-titles-grid');
+      if (!inlineGrid) return;
+
+      checkTitles(false);
+      const totalTitles = TITLE_DEFINITIONS.length;
+      const unlockedCount = gameState.unlockedTitles.length;
+      const eqObj = TITLE_DEFINITIONS.find(t => t.id === gameState.equippedTitle) || TITLE_DEFINITIONS[0];
+
+      document.getElementById('inline-title-count').textContent = `${unlockedCount} / ${totalTitles} 獲得`;
+      document.getElementById('progress-equipped-title').textContent = eqObj.name;
+      inlineGrid.innerHTML = buildTitleCardsHTML();
+
+      // レアリティ別進捗バー描画
+      const rc = getRarityCounts();
+      const rarityKeys = ['LR', 'UR', 'SSR', 'SR', 'R', 'N'];
+      const rarityBarBox = document.getElementById('rarity-progress-bars');
+      rarityBarBox.innerHTML = rarityKeys.map(rk => {
+        const cur = rc.owned[rk];
+        const tot = rc.totals[rk];
+        const pct = tot > 0 ? Math.round((cur / tot) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between font-bold mb-0.5">
+              <span>${RARITY_META[rk].label}</span>
+              <span class="tabular-nums">${cur} / ${tot} 種 (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-[#dfd8c8] rounded-full overflow-hidden">
+              <div class="h-full bg-[#5c717a] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 色系統別進捗バー描画
+      const hc = getHueCounts();
+      const hueKeys = ['無彩', '青', '赤', '緑', '茶', '紫'];
+      const hueLabels = { '無彩': '無彩・銀墨系', '青': '青・藍・浅葱系', '赤': '赤・桜・紅梅系', '緑': '緑・柳・利休系', '茶': '茶・柿・朽葉系', '紫': '紫・藤・葡萄系' };
+      const hueBarBox = document.getElementById('hue-progress-bars');
+      hueBarBox.innerHTML = hueKeys.map(hk => {
+        const cur = hc.owned[hk];
+        const tot = hc.totals[hk];
+        const pct = tot > 0 ? Math.round((cur / tot) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between font-bold mb-0.5">
+              <span>${hueLabels[hk]}</span>
+              <span class="tabular-nums">${cur} / ${tot} 種 (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-[#dfd8c8] rounded-full overflow-hidden">
+              <div class="h-full bg-[#b88b32] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          gameState = {
+            koban: typeof parsed.koban === 'number' ? parsed.koban : 1000,
+            shards: typeof parsed.shards === 'number' ? parsed.shards : 0,
+            totalPulls: typeof parsed.totalPulls === 'number' ? parsed.totalPulls : 0,
+            quizClears: typeof parsed.quizClears === 'number' ? parsed.quizClears : 0,
+            owned: parsed.owned && typeof parsed.owned === 'object' ? parsed.owned : {},
+            latestColorId: parsed.latestColorId || null,
+            unlockedTitles: Array.isArray(parsed.unlockedTitles) && parsed.unlockedTitles.length > 0 ? parsed.unlockedTitles : ['novice'],
+            equippedTitle: parsed.equippedTitle || 'novice'
+          };
+        }
+      } catch (e) {
+        console.warn('セーブデータの読み込みに失敗しました:', e);
+      }
+      checkTitles(false);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        console.warn('セーブデータの保存に失敗しました:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'bg-[#272624] text-[#f6f3eb] border border-[#b88b32] px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-bold transition-all duration-300';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function renderCollectedRing() {
+      const group = document.getElementById('ring-segments-group');
+      if (!group) return;
+      group.innerHTML = '';
+
+      const latestColor = gameState.latestColorId ? COLORS_BY_ID[gameState.latestColorId] : null;
+      if (!latestColor) return;
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', '130');
+      circle.setAttribute('cy', '130');
+      circle.setAttribute('r', '88');
+      circle.setAttribute('fill', 'none');
+      circle.setAttribute('stroke', latestColor.hex);
+      circle.setAttribute('stroke-width', '64');
+      group.appendChild(circle);
+    }
+
+    function updateHeaderUI() {
+      const ownedCount = Object.keys(gameState.owned).length;
+      const pct = ((ownedCount / 250) * 100).toFixed(1);
+
+      document.getElementById('koban-count').textContent = gameState.koban.toLocaleString();
+      document.getElementById('shard-count').textContent = gameState.shards.toLocaleString();
+      document.getElementById('collected-num').textContent = ownedCount;
+      document.getElementById('collected-pct').textContent = pct;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('total-pulls').textContent = gameState.totalPulls.toLocaleString();
+      document.getElementById('tab-zukan-badge').textContent = `${ownedCount}/250`;
+
+      const exShard = document.getElementById('exchange-shard-display');
+      if (exShard) exShard.textContent = gameState.shards.toLocaleString();
+
+      const equippedObj = TITLE_DEFINITIONS.find(t => t.id === gameState.equippedTitle) || TITLE_DEFINITIONS[0];
+      document.getElementById('player-rank').textContent = equippedObj.name;
+      const titleBadge = document.getElementById('title-unlocked-badge');
+      if (titleBadge) {
+        titleBadge.textContent = `${gameState.unlockedTitles.length}/${TITLE_DEFINITIONS.length}`;
+      }
+      const tabProgBadge = document.getElementById('tab-progress-badge');
+      if (tabProgBadge) {
+        tabProgBadge.textContent = `${gameState.unlockedTitles.length}/${TITLE_DEFINITIONS.length}`;
+      }
+
+      document.getElementById('btn-pull-1').disabled = gameState.koban < 100;
+      document.getElementById('btn-pull-10').disabled = gameState.koban < 1000;
+      document.getElementById('btn-pull-50').disabled = gameState.koban < 5000;
+
+      renderCollectedRing();
+    }
+
+    /**
+     * ============================================================================
+     * 4. ガチャ抽選ロジック ＆ 結果カード描画
+     * ============================================================================
+     */
+    function rollRarity(guaranteedRPlus = false) {
+      const r = Math.random() * 100;
+      if (guaranteedRPlus) {
+        if (r < 0.2) return 'LR';
+        if (r < 1.2) return 'UR';
+        if (r < 10.0) return 'SSR';
+        if (r < 40.0) return 'SR';
+        return 'R';
+      }
+      if (r < 0.1) return 'LR';
+      if (r < 0.7) return 'UR';
+      if (r < 5.0) return 'SSR';
+      if (r < 20.0) return 'SR';
+      if (r < 50.0) return 'R';
+      return 'N';
+    }
+
+    function rollSingleColor(guaranteedRPlus = false) {
+      const rarity = rollRarity(guaranteedRPlus);
+      const pool = (COLORS_BY_RARITY[rarity] && COLORS_BY_RARITY[rarity].length > 0)
+        ? COLORS_BY_RARITY[rarity]
+        : ALL_COLORS;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function pullGacha(times) {
+      const cost = times * 100;
+      if (gameState.koban < cost) {
+        showToast('小判が足りません！水洗い仕事（クイズ）で稼ぎましょう。');
+        return;
+      }
+
+      const prevOwnedCount = Object.keys(gameState.owned).length;
+      gameState.koban -= cost;
+      gameState.totalPulls += times;
+
+      const results = [];
+      let gainedShards = 0;
+      let refundedKoban = 0;
+      let newCount = 0;
+      let maxRarity = 'N';
+
+      for (let i = 0; i < times; i++) {
+        const guaranteed = (times >= 10 && i === times - 1);
+        const color = rollSingleColor(guaranteed) || ALL_COLORS[0];
+        const isNew = !gameState.owned[color.id];
+
+        if (isNew) {
+          gameState.owned[color.id] = 1;
+          newCount++;
+        } else {
+          gameState.owned[color.id] += 1;
+          const meta = RARITY_META[color.rarity];
+          gainedShards += meta.shards;
+          refundedKoban += meta.refund;
+        }
+
+        gameState.latestColorId = color.id;
+        if (RARITY_ORDER[color.rarity] > RARITY_ORDER[maxRarity]) {
+          maxRarity = color.rarity;
+        }
+        results.push({ color, isNew });
+      }
+
+      gameState.koban += refundedKoban;
+      gameState.shards += gainedShards;
+      saveState();
+      checkTitles(true);
+      updateHeaderUI();
+      sfx.playRaritySound(maxRarity);
+
+      const summaryEl = document.getElementById('gacha-result-summary');
+      const bonusEl = document.getElementById('gacha-bonus-info');
+      summaryEl.textContent = `${times}反染め完了！ 新規獲得: ${newCount}種 / 重複: ${times - newCount}反`;
+      bonusEl.textContent = (gainedShards > 0 || refundedKoban > 0)
+        ? `重複還元: +${refundedKoban}両 / +${gainedShards}滴`
+        : 'すべて新規の色見本！';
+
+      renderGachaResults(results);
+
+      const nowOwnedCount = Object.keys(gameState.owned).length;
+      if (prevOwnedCount < 250 && nowOwnedCount === 250) {
+        showToast('祝・全250種の「〇〇ねず」完全制覇！おめでとうございます！');
+      }
+    }
+
+    function renderGachaResults(results) {
+      const grid = document.getElementById('gacha-results-grid');
+      grid.innerHTML = '';
+
+      results.forEach((entry, idx) => {
+        const { color, isNew } = entry;
+        const meta = RARITY_META[color.rarity];
+        const card = document.createElement('div');
+        card.style.animationDelay = `${Math.min(idx * 25, 450)}ms`;
+        card.className = `card-appear cursor-pointer bg-[#fcfaf4] border-2 rarity-${color.rarity} rounded-xl overflow-hidden shadow-sm hover:scale-[1.03] transition flex flex-col`;
+        card.onclick = () => openColorModal(color.id);
+
+        card.innerHTML = `
+          <div class="h-20 sm:h-24 w-full relative p-1.5 flex flex-col justify-between" style="background-color: ${color.hex};">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded shadow-xs ${meta.badgeClass}">${meta.label}</span>
+              ${isNew ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#a83f39] text-white shadow">新色</span>' : ''}
+            </div>
+            <span class="text-[9px] font-mono text-white/90 bg-black/30 px-1.5 py-0.5 rounded self-end">${color.hex}</span>
+          </div>
+          <div class="p-2 text-center bg-[#fcfaf4]">
+            <div class="text-[10px] font-bold text-[#5c717a] truncate">${color.kana}</div>
+            <div class="font-mincho-title font-black text-xs sm:text-sm text-[#232220] truncate">${color.name}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 6. 色見本図鑑（Zukan）＆ 秘伝調合所（Exchange）描画
+     * ============================================================================
+     */
+    function renderZukan() {
+      const grid = document.getElementById('zukan-grid');
+      if (!grid) return;
+
+      const query = (document.getElementById('zukan-search').value || '').trim().toLowerCase();
+      const ownedFilter = document.getElementById('filter-owned').value;
+      const rarityFilter = document.getElementById('filter-rarity').value;
+      const hueFilter = document.getElementById('filter-hue').value;
+
+      const filtered = ALL_COLORS.filter(c => {
+        const isOwned = !!gameState.owned[c.id];
+        if (ownedFilter === 'owned' && !isOwned) return false;
+        if (ownedFilter === 'unowned' && isOwned) return false;
+        if (rarityFilter !== 'all' && c.rarity !== rarityFilter) return false;
+        if (hueFilter !== 'all' && c.hue !== hueFilter) return false;
+        if (query) {
+          if (!isOwned) return false;
+          if (!c.name.toLowerCase().includes(query) && !c.kana.toLowerCase().includes(query)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const diff = RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity];
+        return diff !== 0 ? diff : a.id - b.id;
+      });
+
+      document.getElementById('zukan-filtered-count').textContent = filtered.length;
+      grid.innerHTML = '';
+
+      filtered.forEach(c => {
+        const count = gameState.owned[c.id] || 0;
+        const isOwned = count > 0;
+        const meta = RARITY_META[c.rarity];
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl overflow-hidden border-2 transition ${
+          isOwned
+            ? `cursor-pointer bg-[#fcfaf4] rarity-${c.rarity} hover:scale-[1.03] shadow-xs`
+            : 'bg-[#e8e3d8] border-[#c9c0b1] opacity-70'
+        }`;
+        if (isOwned) {
+          card.onclick = () => openColorModal(c.id);
+        }
+
+        if (isOwned) {
+          card.innerHTML = `
+            <div class="h-16 sm:h-20 w-full relative p-1.5 flex flex-col justify-between" style="background-color: ${c.hex};">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] font-mono text-white bg-black/35 px-1 rounded">#${String(c.id).padStart(3, '0')}</span>
+                <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${meta.badgeClass}">${c.rarity}</span>
+              </div>
+              <span class="text-[9px] font-bold text-white bg-black/35 px-1.5 rounded self-end">${count}反</span>
+            </div>
+            <div class="p-1.5 text-center">
+              <div class="text-[10px] font-bold text-[#5c717a] truncate">${c.kana}</div>
+              <div class="font-mincho-title font-black text-xs text-[#232220] truncate">${c.name}</div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="h-16 sm:h-20 w-full bg-[#d6cfc2] p-1.5 flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] font-mono text-[#6e685f]">#${String(c.id).padStart(3, '0')}</span>
+                <span class="text-[9px] font-bold text-[#6e685f]">${c.rarity}</span>
+              </div>
+              <div class="text-center text-xs text-[#8c857b] font-bold">未染</div>
+            </div>
+            <div class="p-1.5 text-center">
+              <div class="text-[10px] text-[#8c857b] truncate">？？？？</div>
+              <div class="font-mincho-title font-bold text-xs text-[#6e685f] truncate">？？？</div>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderExchange() {
+      const grid = document.getElementById('exchange-grid');
+      if (!grid) return;
+
+      document.getElementById('exchange-shard-display').textContent = gameState.shards.toLocaleString();
+      const unowned = ALL_COLORS
+        .filter(c => !gameState.owned[c.id])
+        .sort((a, b) => {
+          const diff = RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity];
+          return diff !== 0 ? diff : a.id - b.id;
+        });
+
+      grid.innerHTML = '';
+      if (unowned.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center font-mincho-title font-black text-lg text-[#5c717a]">
+            すべての「〇〇ねず」（全250種）を染め上げました！
+          </div>
+        `;
+        return;
+      }
+
+      unowned.forEach(c => {
+        const meta = RARITY_META[c.rarity];
+        const canAfford = gameState.shards >= meta.exchangeCost;
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-[#cfc6b4] rounded-xl p-3 flex items-center justify-between gap-2.5 shadow-2xs';
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-11 h-11 rounded-lg border border-black/15 shrink-0 shadow-inner" style="background-color: ${c.hex};"></div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-black px-1.5 py-0.2 rounded ${meta.badgeClass}">${c.rarity}</span>
+                <span class="text-[10px] text-[#5c717a] font-bold truncate">${c.kana}</span>
+              </div>
+              <div class="font-mincho-title font-black text-sm text-[#232220] truncate">${c.name}</div>
+            </div>
+          </div>
+          <button onclick="exchangeColor(${c.id})" ${canAfford ? '' : 'disabled'}
+            class="btn-edo shrink-0 px-3 py-1.5 rounded-lg text-xs font-black ${
+              canAfford
+                ? 'bg-[#3f6475] text-white hover:bg-[#2d4957]'
+                : 'bg-[#e6e1d6] text-[#968f82]'
+            }">
+            ${meta.exchangeCost}滴で染める
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function exchangeColor(id) {
+      const color = COLORS_BY_ID[id];
+      if (!color || gameState.owned[id]) return;
+      const cost = RARITY_META[color.rarity].exchangeCost;
+      if (gameState.shards < cost) {
+        showToast('染料の滴が足りません！');
+        return;
+      }
+
+      gameState.shards -= cost;
+      gameState.owned[id] = 1;
+      gameState.latestColorId = id;
+      saveState();
+      checkTitles(true);
+      updateHeaderUI();
+      renderExchange();
+      sfx.playRaritySound(color.rarity);
+      showToast(`秘伝調合で「${color.name}（${color.kana}）」を染め上げました！`);
+    }
+
+    /**
+     * ============================================================================
+     * 7. タブ切替・詳細モーダル・初期化
+     * ============================================================================
+     */
+    function switchTab(tabName) {
+      ['gacha', 'zukan', 'progress', 'exchange'].forEach(name => {
+        const view = document.getElementById(`view-${name}`);
+        const btn = document.getElementById(`tab-${name}`);
+        if (!view || !btn) return;
+        if (name === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('bg-[#2c3539]', 'text-[#f6f3eb]', 'shadow');
+          btn.classList.remove('text-[#3c3a36]', 'hover:bg-[#dcd4c4]');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('bg-[#2c3539]', 'text-[#f6f3eb]', 'shadow');
+          btn.classList.add('text-[#3c3a36]', 'hover:bg-[#dcd4c4]');
+        }
+      });
+
+      if (tabName === 'zukan') renderZukan();
+      if (tabName === 'progress') renderProgressView();
+      if (tabName === 'exchange') renderExchange();
+    }
+
+    function openColorModal(id) {
+      const c = COLORS_BY_ID[id];
+      if (!c) return;
+      const meta = RARITY_META[c.rarity];
+      const count = gameState.owned[c.id] || 0;
+
+      document.getElementById('modal-swatch').style.backgroundColor = c.hex;
+      document.getElementById('modal-id').textContent = `No.${String(c.id).padStart(3, '0')}`;
+      const rarityEl = document.getElementById('modal-rarity');
+      rarityEl.textContent = meta.label;
+      rarityEl.className = `px-3 py-1 rounded-full text-xs font-black shadow ${meta.badgeClass}`;
+
+      document.getElementById('modal-kana').textContent = c.kana;
+      document.getElementById('modal-name').textContent = c.name;
+      document.getElementById('modal-hue-tag').textContent = `${c.hue}系`;
+      document.getElementById('modal-count').textContent = count;
+      document.getElementById('modal-desc').textContent = c.desc;
+      document.getElementById('modal-hex').textContent = c.hex;
+
+      const r = parseInt(c.hex.slice(1, 3), 16);
+      const g = parseInt(c.hex.slice(3, 5), 16);
+      const b = parseInt(c.hex.slice(5, 7), 16);
+      document.getElementById('modal-rgb').textContent = `${r}, ${g}, ${b}`;
+
+      document.getElementById('color-modal').classList.remove('hidden');
+    }
+
+    function closeColorModal(e) {
+      if (!e || e.target.id === 'color-modal') {
+        document.getElementById('color-modal').classList.add('hidden');
+      }
+    }
+
+    function copyHexCode() {
+      const hex = document.getElementById('modal-hex').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = hex;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`カラーコード ${hex} をコピーしました`);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function executeReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      gameState = {
+        koban: 1000,
+        shards: 0,
+        totalPulls: 0,
+        quizClears: 0,
+        owned: {},
+        latestColorId: null,
+        unlockedTitles: ['novice'],
+        equippedTitle: 'novice'
+      };
+      saveState();
+      updateHeaderUI();
+      renderZukan();
+      renderExchange();
+      document.getElementById('reset-modal').classList.add('hidden');
+      showToast('蒐集データを初期化しました');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderUI();
+    });
+  </script>
+</body>
+</html>
